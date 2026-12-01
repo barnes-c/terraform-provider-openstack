@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"os"
 	"strconv"
+	"strings"
 	"testing"
 
 	"github.com/gophercloud/gophercloud/v2"
@@ -48,6 +49,8 @@ var (
 	osPortForwardingEnvironment  = os.Getenv("OS_PORT_FORWARDING_ENVIRONMENT")
 	osTaaSEnvironment            = os.Getenv("OS_TAAS_ENVIRONMENT")
 	osWorkflowEnvironment        = os.Getenv("OS_WORKFLOW_ENVIRONMENT")
+	osReservationEnvironment     = os.Getenv("OS_RESERVATION_ENVIRONMENT")
+	osBranch                     = os.Getenv("OS_BRANCH")
 	osMagnumHTTPProxy            = os.Getenv("OS_MAGNUM_HTTP_PROXY")
 	osMagnumHTTPSProxy           = os.Getenv("OS_MAGNUM_HTTPS_PROXY")
 	osMagnumNoProxy              = os.Getenv("OS_MAGNUM_NO_PROXY")
@@ -261,6 +264,27 @@ func testAccPreCheckWorkflow(t *testing.T) {
 
 	if osWorkflowEnvironment == "" {
 		t.Skip("This environment does not support 'workflow' extension tests")
+	}
+}
+
+func testAccPreCheckReservation(t *testing.T) {
+	testAccPreCheckRequiredEnvVars(t)
+
+	if osReservationEnvironment == "" {
+		t.Skip("This environment does not support 'reservation' tests")
+	}
+}
+
+// testAccSkipReleasesBelow skips the test on OpenStack releases older than
+// release, e.g. "stable/2026.2". It never skips on master or when OS_BRANCH
+// is unset.
+func testAccSkipReleasesBelow(t *testing.T, release string) {
+	if osBranch == "" || osBranch == "master" {
+		return
+	}
+
+	if strings.TrimPrefix(osBranch, "stable/") < strings.TrimPrefix(release, "stable/") {
+		t.Skipf("Skipping test on %s, it requires %s or later", osBranch, release)
 	}
 }
 

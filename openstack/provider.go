@@ -399,6 +399,7 @@ func Provider() *schema.Provider {
 			"openstack_lb_pool_v2":                               dataSourceLBPoolV2(),
 			"openstack_workflow_cron_trigger_v2":                 dataSourceWorkflowCronTriggerV2(),
 			"openstack_workflow_workflow_v2":                     dataSourceWorkflowWorkflowV2(),
+			"openstack_reservation_host_v1":                      dataSourceReservationHostV1(),
 		},
 
 		ResourcesMap: map[string]*schema.Resource{
@@ -513,6 +514,7 @@ func Provider() *schema.Provider {
 			"openstack_bgpvpn_router_associate_v2":               resourceBGPVPNRouterAssociateV2(),
 			"openstack_bgpvpn_port_associate_v2":                 resourceBGPVPNPortAssociateV2(),
 			"openstack_workflow_cron_trigger_v2":                 resourceWorkflowCronTriggerV2(),
+			"openstack_reservation_host_v1":                      resourceReservationHostV1(),
 		},
 	}
 
