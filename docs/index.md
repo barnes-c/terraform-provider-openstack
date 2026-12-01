@@ -217,6 +217,7 @@ Identity/Keystone service catalog. This provider supports:
 * `network`: Networking / Neutron v2
 * `object-store`: Object Storage / Swift v1
 * `octavia`: Load Balancing as a Service / Octavia v2
+* `reservation`: Reservation / Blazar v1
 * `sharev2`: Shared Filesystem / Manila v2
 * `volume`: Block Storage / Cinder v1
 * `volumev2`: Block Storage / Cinder v2
@@ -528,6 +529,10 @@ the feature or bug you're testing:
 
 * `OS_WORKFLOW_ENVIRONMENT` - Required if you're working on the `openstack_workflow_*`
   resources. Set this value to "1" to enable testing these resources.
+
+* `OS_RESERVATION_ENVIRONMENT` - Required if you're working on the `openstack_reservation_*`
+  resources. Set this value to "1" to enable testing these resources. The tests
+  enrol a hypervisor into the Blazar freepool, so they need admin credentials.
 
 We recommend only running the acceptance tests related to the feature or bug
 you're working on. To do this, run:
